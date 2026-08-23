@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Reading — Mythological Stories of Love</title>
+<meta name="description" content="Interactive flipbook reader for Mythological Stories of Love.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/flipbook.css">
+</head>
+<body class="reader-page">
+
+<!-- ============================= TOP BAR ============================= -->
+<div class="reader-topbar">
+  <a href="index.html" id="reader-back-link" class="back-link">← Back to Story</a>
+  <div class="reader-heading">
+    <h1 id="reader-title">Loading story…</h1>
+    <p id="reader-subtitle"></p>
+  </div>
+  <a href="index.html#stories" class="reader-close-top">All Stories</a>
+</div>
+
+<!-- ============================= STAGE ============================= -->
+<main id="reader-stage" aria-live="polite">
+
+  <!-- Loading state -->
+  <div id="reader-loading" class="reader-loading">
+    <p>Opening your story…</p>
+    <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- Error state -->
+  <div id="reader-error" class="reader-error" hidden>
+    <h2>This story could not be opened</h2>
+    <p id="reader-error-message">Something went wrong while loading this book.</p>
+    <div class="reader-error-actions">
+      <button id="reader-retry" class="btn btn--solid" type="button">Try Again</button>
+      <a href="index.html#stories" class="btn">Return to All Stories</a>
+    </div>
+  </div>
+
+  <!-- The book itself -->
+  <div id="reader-book" hidden></div>
+
+</main>
+
+<!-- ============================= CONTROLS ============================= -->
+<div class="reader-controls">
+  <div class="reader-progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="reader-progress-bar"></div>
+  </div>
+
+  <button id="reader-prev" class="ctrl-btn" type="button" aria-label="Previous page">← Prev</button>
+  <span id="reader-page-counter" aria-live="polite">Page — / —</span>
+  <button id="reader-next" class="ctrl-btn" type="button" aria-label="Next page">Next →</button>
+  <button id="reader-zoom-out" class="ctrl-btn" type="button" aria-label="Zoom out">−</button>
+  <button id="reader-zoom-in" class="ctrl-btn" type="button" aria-label="Zoom in">+</button>
+  <button id="reader-fullscreen" class="ctrl-btn" type="button" aria-label="Toggle fullscreen">⛶</button>
+  <button id="reader-close" class="ctrl-btn" type="button" aria-label="Close reader">✕ Close</button>
+</div>
+
+<!-- ============================= LIBRARIES ============================= -->
+<!-- PDF.js: renders PDF pages to canvas/images -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<!-- page-flip (StPageFlip): realistic page-turn animation engine -->
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+<!-- ============================= APP CODE ============================= -->
+<script src="js/stories-data.js"></script>
+<script src="js/pdf-render.js"></script>
+<script src="js/flipbook-reader.js"></script>
+
+</body>
+</html>

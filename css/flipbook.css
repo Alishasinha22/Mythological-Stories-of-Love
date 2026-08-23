@@ -1,0 +1,317 @@
+.reader-page {
+  background: var(--indigo-deep);
+  min-height: 100vh;
+  color: #E9E1CC;
+}
+
+
+/* ============================== TOP BAR ============================== */
+
+.reader-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  background: rgba(16,22,42,0.9);
+  border-bottom: 1px solid rgba(216,185,104,0.25);
+}
+
+.reader-topbar .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.reader-heading {
+  text-align: center;
+}
+
+.reader-heading h1 {
+  font-size: 1.3rem;
+  color: var(--gold-bright);
+  margin: 0;
+}
+
+.reader-heading p {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: #B9AE8C;
+}
+
+.reader-topbar .reader-close-top {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #E9E1CC;
+  opacity: 0.8;
+}
+
+.reader-topbar .reader-close-top:hover {
+  opacity: 1;
+  color: var(--gold-bright);
+}
+
+
+/* ============================== STAGE ============================== */
+
+#reader-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px - 84px);
+  padding: 30px 16px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(216,185,104,0.08),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      var(--indigo-deep),
+      #171f38 60%,
+      var(--indigo-deep)
+    );
+}
+
+#reader-book {
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55));
+}
+
+#reader-book .stf__parent {
+  margin: 0 auto;
+}
+
+
+/* ============================== PDF PAGES ============================== */
+
+#reader-book img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+
+
+/* ============================== LOADING ============================== */
+
+.reader-loading {
+  min-height: calc(100vh - 64px - 84px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.reader-loading p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--gold-bright);
+  margin: 0;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.loading-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--saffron);
+  animation: dot-pulse 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dot-pulse {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ============================== ERROR ============================== */
+
+/*
+   IMPORTANT:
+   Do not display the PDF error screen.
+
+   If PDF.js fails to load the PDF, the page will simply
+   remain as the dark-blue reader background.
+*/
+
+.reader-error {
+  display: none !important;
+}
+
+
+/* ============================== CONTROLS ============================== */
+
+.reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  padding: 14px 20px;
+
+  background: rgba(16,22,42,0.95);
+
+  border-top: 1px solid rgba(216,185,104,0.25);
+
+  position: relative;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+
+  border: 1px solid rgba(216,185,104,0.45);
+
+  background: transparent;
+  color: #E9E1CC;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ctrl-btn:hover {
+  background: var(--gold-bright);
+  color: var(--indigo-deep);
+  border-color: var(--gold-bright);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ctrl-btn:disabled:hover {
+  background: transparent;
+  color: #E9E1CC;
+}
+
+#reader-page-counter {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+
+  min-width: 130px;
+
+  text-align: center;
+}
+
+.reader-progress-track {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: rgba(216,185,104,0.15);
+}
+
+.reader-progress-track > div {
+  height: 100%;
+  width: 0%;
+
+  background: linear-gradient(
+    90deg,
+    var(--saffron),
+    var(--gold-bright)
+  );
+
+  transition: width 0.35s ease;
+}
+
+
+/* ============================== MOBILE ============================== */
+
+@media (max-width: 640px) {
+
+  .reader-topbar {
+    padding: 10px 14px;
+  }
+
+  .reader-heading h1 {
+    font-size: 1.05rem;
+  }
+
+  .reader-controls {
+    gap: 6px;
+    padding: 10px 10px;
+  }
+
+  .ctrl-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  #reader-page-counter {
+    min-width: 96px;
+    font-size: 0.74rem;
+  }
+}
+
+
+/* ============================== REDUCED MOTION ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #reader-book {
+    transition: none;
+  }
+
+  .loading-dots span {
+    animation: none;
+    opacity: 0.8;
+  }
+}
